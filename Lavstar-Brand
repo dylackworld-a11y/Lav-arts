@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lav'star — Portfolio ya Kitaalamu</title>
+  <meta name="description" content="Lav'star — Msanii wa Afrika Mashariki: mwimbaji, mwigizaji, script writer, director na talent agent. Portfolio rasmi." />
+  <meta name="author" content="Lav'star" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Lav'star — Portfolio" />
+  <meta property="og:description" content="Msanii wa Afrika Mashariki: singer, actress, script writer, film & video director." />
+  <meta property="og:image" content="main.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:62.5%}
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:#0b0b0b;color:#eee;line-height:1.6;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    /* ---------- HEADER ---------- */
+    .header{
+      position:fixed;top:0;left:0;width:100%;padding:1.2rem 5%;
+      display:flex;align-items:center;justify-content:space-between;
+      background:linear-gradient(180deg, rgba(11,11,11,0.85), rgba(11,11,11,0.55));
+      z-index:1000;backdrop-filter: blur(4px);
+    }
+    .logo{font-size:2.4rem;font-weight:700;color:#ff6b6b;letter-spacing:.2rem}
+    nav{display:flex;gap:2.4rem}
+    nav a{font-size:1.6rem;color:#ddd;padding:.4rem;border-bottom:3px solid transparent;transition:.18s}
+    nav a:hover, nav a.active{color:#ff6b6b;border-bottom-color:#ff6b6b}
+
+    /* ---------- HERO / HOME ---------- */
+    .hero{
+      min-height:100vh;padding:12rem 6% 6rem;display:flex;gap:4rem;align-items:center;
+    }
+    .hero-left{flex:1;max-width:60rem}
+    .hero-right{flex:1;display:flex;align-items:center;justify-content:center}
+    .profile{
+      width:34rem;height:34rem;border-radius:50%;overflow:hidden;
+      box-shadow:0 0 40px rgba(255,107,107,.12);border:6px solid rgba(255,107,107,.06)
+    }
+    .hero h1{font-size:4.8rem;margin-bottom:1rem}
+    .hero h1 span{color:#ff6b6b}
+    .typed{font-size:2.2rem;color:#ffdede;margin-bottom:1.4rem}
+    .lead{font-size:1.6rem;color:#d7d7d7;max-width:55rem}
+
+    .socials{margin-top:1.8rem;display:flex;gap:1rem}
+    .socials a{width:4.2rem;height:4.2rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+      border:2px solid #ff6b6b;color:#ff6b6b;transition:.2s}
+    .socials a:hover{background:#ff6b6b;color:#0b0b0b;transform:scale(1.12)}
+
+    .cta{display:inline-block;margin-top:2rem;padding:1rem 2.4rem;border-radius:40px;border:2px solid #ff6b6b;background:transparent;color:#ff6b6b;font-weight:600}
+
+    /* ---------- SECTIONS ---------- */
+    section{padding:6rem 6%}
+    .section-title{font-size:2.6rem;margin-bottom:2rem}
+    .muted{color:#bdbdbd}
+
+    /* Services */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:2.2rem;border-radius:12px;border:1px solid rgba(255,107,107,0.06)}
+    .card h4{color:#ff6b6b;margin-bottom:.6rem}
+    .card p{color:#ccc;font-size:1.4rem}
+
+    /* Skills */
+    .skills{display:flex;gap:2.4rem;flex-wrap:wrap}
+    .skill{flex:1;min-width:20rem;padding:1.4rem;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,107,107,0.04)}
+    .skill h5{margin-bottom:.8rem;color:#ffdede}
+    .bar{height:1rem;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,#ff6b6b,#ffb199);}
+
+    /* Portfolio gallery */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+    .thumb{position:relative;border-radius:8px;overflow:hidden}
+    .thumb img{height:220px;object-fit:cover;width:100%}
+    .thumb .meta{position:absolute;left:0;right:0;bottom:0;padding:1rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.6));color:#fff}
+
+    /* Experience / timeline */
+    .timeline{display:flex;flex-direction:column;gap:1.2rem}
+    .item{background:rgba(255,255,255,0.02);padding:1.2rem;border-radius:8px;border-left:4px solid #ff6b6b}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+    .contact-form input,.contact-form textarea{width:100%;padding:1rem;border-radius:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.07);margin-bottom:1rem}
+    .contact-form button{padding:1rem 1.6rem;border-radius:8px;background:#ff6b6b;color:#0b0b0b;font-weight:700;border:none;cursor:pointer}
+    .contact-info p{margin-bottom:.8rem;color:#ddd}
+
+    /* Footer */
+    footer{padding:2rem 6%;text-align:center;color:#999;border-top:1px solid rgba(255,255,255,0.03)}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:1100px){
+      .hero{flex-direction:column;padding-top:9rem}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:700px){
+      .services-grid{grid-template-columns:1fr}
+      nav{display:none}
+      .logo{font-size:2rem}
+      .profile{width:26rem;height:26rem}
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* small utils */
+    .mb-1{margin-bottom:1rem}
+    .mb-2{margin-bottom:2rem}
+    .text-center{text-align:center}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">Lav'star</div>
+    <nav>
+      <a href="#home" class="navlink active">Home</a>
+      <a href="#services" class="navlink">Services</a>
+      <a href="#skills" class="navlink">Skills</a>
+      <a href="#portfolio" class="navlink">Portfolio</a>
+      <a href="#experience" class="navlink">Experience</a>
+      <a href="#contact" class="navlink">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO / HOME -->
+  <main id="home" class="hero">
+    <div class="hero-left">
+      <h1>Hi, I'm <span>Lav'star</span></h1>
+      <div class="typed">I'm a <strong id="typed">Professional Artist</strong></div>
+      <p class="lead">
+        Multi-talented East African artist from Tanzania — expressive singer, versatile actress, skilled script writer, certified talent agent, and student of Film & Video Production at <strong>TaSUBa Institute of Arts</strong>.
+      </p>
+
+      <div class="socials mb-2">
+        <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+
+      <a class="cta" href="#contact">Hire Me</a>
+    </div>
+
+    <div class="hero-right">
+      <div class="profile">
+        <!-- user uploaded photo: ensure 'main.jpg' exists in same folder -->
+        <img src="main.jpg" alt="Lav'star portrait">
+      </div>
+    </div>
+  </main>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="section-title">Services</h2>
+    <div class="services-grid">
+      <div class="card">
+        <h4>Music & Performance</h4>
+        <p>Studio sessions, live performances, vocal coaching, and event bookings.</p>
+      </div>
+      <div class="card">
+        <h4>Acting & Casting</h4>
+        <p>Film & TV roles, rehearsals, casting services and character development.</p>
+      </div>
+      <div class="card">
+        <h4>Script & Direction</h4>
+        <p>Script writing, story development, short films and directing services.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills mb-2">
+      <div class="skill">
+        <h5>Film & Video Production</h5>
+        <div class="bar mb-1" aria-hidden="true"><i style="width:90%"></i></div>
+        <small class="muted">Advanced</small>
+      </div>
+      <div class="skill">
+        <h5>Script Writing</h5>
+        <div class="bar mb-1"><i style="width:85%"></i></div>
+        <small class="muted">Advanced</small>
+      </div>
+      <div class="skill">
+        <h5>Singing & Performance</h5>
+        <div class="bar mb-1"><i style="width:80%"></i></div>
+        <small class="muted">Proficient</small>
+      </div>
+      <div class="skill">
+        <h5>Talent Management</h5>
+        <div class="bar mb-1"><i style="width:70%"></i></div>
+        <small class="muted">Proficient</small>
+      </div>
+    </div>
+    <p class="muted">Note: these skill bars are illustrative — add updates and certificates as needed.</p>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <h2 class="section-title">Portfolio</h2>
+    <div class="grid">
+      <div class="thumb card">
+        <img src="main.jpg" alt="Sample project - portrait">
+        <div class="meta">
+          <strong>Personal Branding Shoot</strong><br><small class="muted">Photography / Portrait</small>
+        </div>
+      </div>
+      <div class="thumb card">
+        <img src="main.jpg" alt="Sample project">
+        <div class="meta">
+          <strong>Short Film: The Pursuit of Faith</strong><br><small class="muted">Writer / Director</small>
+        </div>
+      </div>
+      <div class="thumb card">
+        <img src="main.jpg" alt="Sample project">
+        <div class="meta">
+          <strong>Live Performance Mix</strong><br><small class="muted">Vocal / Stage</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+      <div class="item">
+        <strong>2024 – Present:</strong> Film & Video Production student at TaSUBa Institute of Arts — directing & screenwriting specialisation.
+      </div>
+      <div class="item">
+        <strong>2022:</strong> Lead role in community short film; collaborated with local producers and musicians.
+      </div>
+      <div class="item">
+        <strong>2021:</strong> Vocal coach workshops & live stage appearances across Dar es Salaam.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact <span>Me</span></h2>
+    <div class="contact-grid">
+      <form id="contactForm" class="contact-form card" novalidate>
+        <input type="text" id="name" name="name" placeholder="Full Name" required>
+        <input type="email" id="email" name="email" placeholder="Email Address" required>
+        <input type="text" id="subject" name="subject" placeholder="Subject" required>
+        <textarea id="message" name="message" placeholder="Your Message" rows="6" required></textarea>
+        <button type="submit">Send Message</button>
+        <p id="formStatus" class="muted" style="margin-top:.8rem;font-size:1.3rem"></p>
+      </form>
+
+      <div class="contact-info card">
+        <h3>Let's Connect</h3>
+        <p><i class="fa-solid fa-envelope"></i> lavstarofficial@mail.com</p>
+        <p><i class="fa-solid fa-phone"></i> +255 700 000 000</p>
+        <p><i class="fa-solid fa-location-dot"></i> Dar es Salaam, Tanzania</p>
+        <p class="mb-1 muted">Or send a direct email using the form. For production use, replace the endpoint inside the script with Formspree or EmailJS details.</p>
+        <a class="cta" href="Lavstar-Resume.pdf" download style="display:inline-block;margin-top:1rem">Download Resume</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; <span id="year"></span> Lav'star — All rights reserved.
+  </footer>
+
+  <!-- ---------- SCRIPTS ---------- -->
+  <script>
+    // small helpers
+    const qs = sel => document.querySelector(sel);
+    const qsa = sel => document.querySelectorAll(sel);
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // typed-like effect (simple)
+    const words = ["Singer","Actress","Script Writer","Film & Video Director","Talent Agent"];
+    let ti = 0; let wi = 0; const typedEl = qs('#typed');
+    function typeLoop(){
+      const w = words[wi];
+      typedEl.textContent = w;
+      wi = (wi + 1) % words.length;
+      setTimeout(typeLoop, 2000);
+    }
+    typeLoop();
+
+    // smooth scrolling + active nav
+    qsa('.navlink').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        qsa('.navlink').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+        const id = a.getAttribute('href').replace('#','');
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // CONTACT FORM: client-side validation + sample submit to Formspree
+    // To receive messages, sign up at Formspree (https://formspree.io/) and replace CONTACT_FORM_ENDPOINT with your form endpoint.
+    const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/yourFormId"; // <-- CHANGE to your real endpoint
+    const form = qs('#contactForm');
+    const status = qs('#formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      // basic validation
+      const name = qs('#name').value.trim();
+      const email = qs('#email').value.trim();
+      const subject = qs('#subject').value.trim();
+      const message = qs('#message').value.trim();
+      if(!name||!email||!subject||!message){
+        status.style.color = '#ffbaba'; status.textContent = 'Tafadhali jaza kila sehemu ya fomu.';
+        return;
+      }
+      // optional: show sending
+      status.style.color = '#ffdede'; status.textContent = 'Sending message...';
+
+      try {
+        // If endpoint is default placeholder, fallback to mailto as graceful fallback
+        if(CONTACT_FORM_ENDPOINT.includes('yourFormId')){
+          // fallback to mailto
+          const mailto = `mailto:lavstarofficial@mail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+            "Name: " + name + "\n\n" + message + "\n\nEmail: " + email
+          )}`;
+          // open default mail client
+          window.location.href = mailto;
+          status.style.color = '#cce5cc'; status.textContent = 'Message opened in your mail client. Or replace the endpoint to enable direct POST sending.';
+          form.reset();
+          return;
+        }
+
+        // send via fetch
+        const res = await fetch(CONTACT_FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, subject, message })
+        });
+        if(res.ok){
+          status.style.color = '#cce5cc'; status.textContent = 'Message sent successfully. Asante!';
+          form.reset();
+        } else {
+          const data = await res.json();
+          status.style.color = '#ffbaba'; status.textContent = data?.error || 'Server error. Tafadhali jaribu tena baadaye.';
+        }
+      } catch (err) {
+        console.error(err);
+        status.style.color = '#ffbaba';
+        status.textContent = 'Tatizo la mtandao. Tafadhali angalia muunganisho au tumia email moja kwa moja.';
+      }
+    });
+
+    // Make nav active on scroll
+    const sections = ['home','services','skills','portfolio','experience','contact'].map(id=>document.getElementById(id));
+    function onScroll(){
+      const pos = window.scrollY + window.innerHeight/3;
+      sections.forEach(sec=>{
+        if(!sec) return;
+        const top = sec.offsetTop;
+        const bottom = top + sec.offsetHeight;
+        const link = qs('nav a[href="#' + sec.id + '"]');
+        if(pos >= top && pos < bottom){
+          qsa('.navlink').forEach(x=>x.classList.remove('active'));
+          if(link) link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', onScroll);
+  </script>
+</body>
+</html>
